@@ -1,0 +1,19 @@
+# Build outputs
+bin/
+obj/
+*.exe
+*.pdb
+*.user
+*.suo
+
+# Runtime user data
+AureumFarm/
+farm_config.json
+farm_sessions.json
+*.log
+*.tmp
+
+# Visual Studio / IDEs
+.vs/
+.vscode/
+.idea/

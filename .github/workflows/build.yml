@@ -1,0 +1,28 @@
+name: Build & Test AureumFarm
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build & Run Unit Tests
+        shell: powershell
+        run: .\build.ps1 -RunTests
+
+      - name: Upload AureumFarm Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AureumFarm-win-x64
+          path: |
+            bin/Release/AureumFarm.exe
+            bin/Release/supported_servers.json
+            bin/Release/Resources/aureumfarm.ico
